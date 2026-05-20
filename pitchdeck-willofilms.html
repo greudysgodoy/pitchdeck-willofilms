@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WilloFilms Studios · Pitch Deck 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300;400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://player.vimeo.com/api/player.js"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:#000;--fg:#fff;--muted:#545454;--dim:#181818;--mid:#303030;
+  --font:'Barlow Condensed',sans-serif;--pad:6vw;
+}
+body.light{--bg:#f4f4f4;--fg:#000;--muted:#7a7a7a;--dim:#ddd;--mid:#bbb}
+
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);
+  font-family:var(--font);transition:background .4s,color .4s}
+
+/* ── GRAIN ── */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:900;opacity:.032;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px 180px;animation:grain .4s steps(1) infinite}
+@keyframes grain{
+  0%,100%{background-position:0 0}10%{background-position:-4% -8%}20%{background-position:-12% 5%}
+  30%{background-position:6% -20%}40%{background-position:18% 22%}50%{background-position:-20% 8%}
+  60%{background-position:12% 4%}70%{background-position:0 12%}80%{background-position:22% 30%}90%{background-position:-8% 8%}}
+
+/* ── CURSOR ── */
+.cursor{position:fixed;width:6px;height:6px;background:var(--fg);border-radius:50%;
+  pointer-events:none;z-index:9999;transform:translate(-50%,-50%);
+  transition:width .2s,height .2s,background .3s,border .2s}
+.cursor.exp{width:34px;height:34px;background:transparent;border:1px solid var(--fg)}
+
+/* ── UI TOP ── */
+.ui-top{position:fixed;top:2.6vw;left:var(--pad);right:var(--pad);
+  display:flex;align-items:center;justify-content:space-between;z-index:500;pointer-events:none}
+.logo-bar{height:22px;pointer-events:all;transition:filter .4s;object-fit:contain}
+body.light .logo-bar{filter:invert(1)}
+.ui-right{display:flex;gap:2.5vw;pointer-events:all}
+.ui-btn{font-family:var(--font);font-size:clamp(9px,.65vw,11px);font-weight:400;
+  letter-spacing:.3em;text-transform:uppercase;color:var(--muted);background:none;
+  border:none;cursor:pointer;transition:color .3s}
+.ui-btn:hover{color:var(--fg)}
+
+/* ── COUNTER ── */
+.counter{position:fixed;bottom:2.6vw;right:var(--pad);
+  font-size:clamp(9px,.62vw,11px);font-weight:300;letter-spacing:.2em;
+  color:var(--muted);z-index:500}
+
+/* ── DOTS ── */
+.dots{position:fixed;bottom:2.6vw;left:50%;transform:translateX(-50%);
+  display:flex;gap:9px;z-index:500}
+.dot{width:4px;height:4px;border-radius:50%;background:var(--mid);
+  cursor:pointer;transition:background .3s,transform .3s}
+.dot.on{background:var(--fg);transform:scale(1.6)}
+
+/* ══════════════════════════════════════════════════
+   DECK + SLIDES
+══════════════════════════════════════════════════ */
+.deck{width:100%;height:100vh;position:relative;overflow:hidden}
+
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;
+  justify-content:center;opacity:0;pointer-events:none;
+  transition:opacity .55s cubic-bezier(.4,0,.2,1),transform .55s cubic-bezier(.4,0,.2,1);
+  transform:translateY(26px)}
+.slide.active{opacity:1;transform:translateY(0);pointer-events:all}
+.slide.exit-u{opacity:0;transform:translateY(-26px)}
+.slide.exit-d{opacity:0;transform:translateY(26px)}
+
+/* ── PHOTO SYSTEM ── */
+.pb{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0;
+  filter:grayscale(100%) brightness(.38) contrast(1.12)}
+.ov-l{position:absolute;inset:0;z-index:1;
+  background:linear-gradient(108deg,rgba(0,0,0,.92) 38%,rgba(0,0,0,.28) 100%)}
+.ov-b{position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to bottom,rgba(0,0,0,.12) 0%,rgba(0,0,0,.94) 68%)}
+.ov-full{position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.72)}
+.pp{position:absolute;right:0;top:0;bottom:0;width:44%;z-index:0;
+  background-size:cover;background-position:center;
+  filter:grayscale(100%) brightness(.52) contrast(1.08)}
+.pp-fade{position:absolute;right:0;top:0;bottom:0;width:66%;z-index:2;pointer-events:none;
+  background:linear-gradient(to right,var(--bg) 22%,transparent 82%);transition:background .4s}
+.sc{position:relative;z-index:5;display:flex;flex-direction:column;
+  justify-content:center;flex:1;padding:var(--pad)}
+.sc--half{max-width:58%}
+
+/* ══════════════════════════════════════════════════
+   TYPOGRAPHY
+══════════════════════════════════════════════════ */
+.lbl{font-size:clamp(9px,.62vw,10px);font-weight:400;letter-spacing:.38em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:2.2vh}
+.display{font-size:clamp(52px,8.8vw,168px);font-weight:900;line-height:.87;
+  letter-spacing:-.015em;text-transform:uppercase}
+.h1{font-size:clamp(28px,3.8vw,72px);font-weight:700;line-height:.95;
+  letter-spacing:.01em;text-transform:uppercase}
+.h2{font-size:clamp(20px,2vw,38px);font-weight:700;line-height:1.0;
+  text-transform:uppercase;letter-spacing:.02em}
+.body{font-size:clamp(12px,.92vw,16px);font-weight:300;line-height:1.72;color:var(--muted)}
+.rule{width:44px;height:1px;background:var(--fg);margin:2.8vh 0;transition:background .4s}
+.dim-txt{color:var(--muted)}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 1 — COVER
+══════════════════════════════════════════════════ */
+.cover-logo{height:clamp(36px,4vw,72px);object-fit:contain;margin-bottom:4.5vh;
+  transition:filter .4s}
+body.light .cover-logo{filter:invert(1)}
+.cover-tagline{font-size:clamp(24px,2.8vw,56px);font-weight:300;line-height:1.08;
+  max-width:16ch;margin-bottom:3vh}
+.cover-svcs{font-size:clamp(9px,.68vw,11px);font-weight:400;letter-spacing:.36em;
+  text-transform:uppercase;color:var(--muted)}
+.cover-origin{font-size:clamp(8px,.6vw,10px);font-weight:300;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--muted);margin-top:auto;padding-bottom:1vh}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 2 — MANIFIESTO
+══════════════════════════════════════════════════ */
+.manifesto{font-size:clamp(50px,8.2vw,156px);font-weight:900;line-height:.88;
+  text-transform:uppercase;letter-spacing:-.01em}
+.manifesto .d{color:var(--muted)}
+.manifesto-sub{font-size:clamp(12px,.95vw,17px);font-weight:300;letter-spacing:.04em;
+  color:var(--muted);margin-top:3.5vh;max-width:48ch}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 3 — SHOWREEL (VIMEO)
+══════════════════════════════════════════════════ */
+.vimeo-bg{
+  position:absolute;inset:0;z-index:0;overflow:hidden;background:#000;
+}
+.vimeo-bg iframe{
+  position:absolute;top:50%;left:50%;
+  width:177.78vh;height:100vh;
+  min-width:100%;min-height:56.25vw;
+  transform:translate(-50%,-50%);
+  border:none;
+}
+.reel-ov{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(
+    to bottom,
+    rgba(0,0,0,.72) 0%,
+    rgba(0,0,0,.08) 20%,
+    rgba(0,0,0,.08) 72%,
+    rgba(0,0,0,.82) 100%
+  );
+}
+.reel-top{
+  position:absolute;top:var(--pad);left:var(--pad);z-index:5;
+  padding-top:2.5vw;
+}
+.reel-bottom{
+  position:absolute;bottom:calc(var(--pad) * 1.2);left:var(--pad);z-index:5;
+}
+.reel-title-text{
+  font-size:clamp(13px,1.2vw,21px);font-weight:700;
+  text-transform:uppercase;letter-spacing:.1em;
+}
+.reel-meta-text{
+  font-size:clamp(9px,.62vw,10px);font-weight:300;
+  letter-spacing:.3em;color:var(--muted);margin-top:.7vh;text-transform:uppercase;
+}
+.reel-year-bg{
+  position:absolute;right:var(--pad);bottom:calc(var(--pad) * .6);
+  font-size:clamp(100px,18vw,320px);font-weight:900;line-height:.82;
+  letter-spacing:-.04em;text-transform:uppercase;
+  color:rgba(255,255,255,.04);user-select:none;pointer-events:none;z-index:1;
+}
+.reel-cta{
+  display:inline-flex;align-items:center;gap:.9vw;
+  margin-top:2.5vh;font-size:clamp(9px,.65vw,11px);
+  font-weight:400;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 4 — QUIÉNES SOMOS
+══════════════════════════════════════════════════ */
+.stat-row{margin-top:4vh}
+.sblock{padding:1.8vh 0;border-bottom:1px solid var(--dim);transition:border-color .4s}
+.sblock:first-child{border-top:1px solid var(--dim)}
+.snum{font-size:clamp(26px,3.2vw,60px);font-weight:800;line-height:1;letter-spacing:-.01em}
+.slbl{font-size:clamp(8px,.58vw,10px);font-weight:400;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--muted);margin-top:.4vh}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 5 — CLIENTES (logo grid)
+══════════════════════════════════════════════════ */
+.logo-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;margin-top:3vh;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.06);
+}
+.lg{
+  display:flex;align-items:center;justify-content:center;
+  padding:3.2vh 2.5vw;background:rgba(0,0,0,.88);
+  transition:background .35s;
+}
+.lg:hover{background:rgba(255,255,255,.04)}
+.lg img{
+  max-height:clamp(22px,2.6vw,42px);max-width:80%;
+  object-fit:contain;
+  filter:brightness(0) invert(1);opacity:.5;
+  transition:opacity .3s;
+}
+.lg:hover img{opacity:.9}
+.lg-txt{
+  font-size:clamp(16px,1.6vw,28px);font-weight:700;
+  text-transform:uppercase;letter-spacing:.08em;
+  color:rgba(255,255,255,.5);transition:color .3s;
+}
+.lg:hover .lg-txt{color:rgba(255,255,255,.92)}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 6 — PORTAFOLIO (video grid)
+══════════════════════════════════════════════════ */
+.slide-portfolio{
+  justify-content:flex-start;
+  padding-top:0;
+}
+.pg-header{
+  padding:var(--pad) var(--pad) 0;
+  padding-top:calc(var(--pad) + 3vw);
+  position:relative;z-index:5;
+  display:flex;flex-direction:column;
+}
+.pg-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:3px;
+  padding:2.2vh var(--pad) var(--pad);
+  position:relative;z-index:5;
+  flex:1;
+}
+.pcard{
+  position:relative;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  cursor:pointer;
+  background:#080808;
+}
+.pcard-thumb{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  filter:grayscale(100%) brightness(.62) contrast(1.12);
+  transition:filter .6s,transform .7s;
+}
+.pcard:hover .pcard-thumb{
+  filter:grayscale(15%) brightness(.78) contrast(1.05);transform:scale(1.06);
+}
+.pcard-ov{
+  position:absolute;inset:0;
+  background:rgba(0,0,0,.38);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .35s;
+}
+.pcard:hover .pcard-ov{opacity:1}
+.pcard-play{
+  width:54px;height:54px;
+  border:1px solid rgba(255,255,255,.8);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .22s,border-color .22s,background .22s;
+  background:rgba(0,0,0,.25);
+}
+.pcard:hover .pcard-play{transform:scale(1.1);border-color:#fff;background:rgba(0,0,0,.4)}
+.pcard-play svg{width:13px;height:13px;fill:#fff;margin-left:3px}
+.pcard-info{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:2.2vh 1.6vw 1.4vh;
+  background:linear-gradient(to top,rgba(0,0,0,.95) 0%,rgba(0,0,0,.6) 60%,transparent 100%);
+}
+.pcard-name{
+  font-size:clamp(10px,.86vw,14px);font-weight:700;
+  text-transform:uppercase;letter-spacing:.06em;line-height:1.1;
+}
+.pcard-cat{
+  font-size:clamp(7px,.52vw,9px);font-weight:300;
+  letter-spacing:.26em;color:rgba(255,255,255,.42);
+  margin-top:.4vh;text-transform:uppercase;
+}
+
+/* ── VIDEO LIGHTBOX ── */
+.vlb{
+  position:fixed;inset:0;background:rgba(0,0,0,.94);
+  z-index:800;display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .35s;
+}
+.vlb.open{opacity:1;pointer-events:all}
+.vlb-inner{
+  width:min(92vw,1520px);aspect-ratio:16/9;position:relative;
+}
+.vlb-inner iframe{width:100%;height:100%;border:none;}
+.vlb-close{
+  position:absolute;top:-5.5vh;right:0;
+  font-family:var(--font);font-size:clamp(9px,.65vw,11px);font-weight:400;
+  letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.45);
+  background:none;border:none;cursor:pointer;transition:color .25s;
+}
+.vlb-close:hover{color:#fff}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 7 — TRES PILARES
+══════════════════════════════════════════════════ */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);margin-top:3.5vh;width:100%}
+.pillar{padding:0 3.5vw 0 0;border-right:1px solid var(--dim);transition:border-color .4s}
+.pillar:last-child{border-right:none;padding:0 0 0 3.5vw}
+.pillar:nth-child(2){padding:0 3.5vw}
+.p-thumb{height:clamp(80px,10vh,130px);background-size:cover;background-position:center;
+  filter:grayscale(100%) brightness(.55) contrast(1.1);margin-bottom:2.2vh}
+.p-num{font-size:clamp(8px,.58vw,10px);font-weight:400;letter-spacing:.28em;
+  color:var(--muted);margin-bottom:1.2vh}
+.p-title{font-size:clamp(16px,1.6vw,28px);font-weight:700;text-transform:uppercase;
+  letter-spacing:.03em;line-height:1.05;margin-bottom:1.5vh}
+.p-text{font-size:clamp(11px,.82vw,14px);font-weight:300;line-height:1.65;color:var(--muted)}
+
+/* ══════════════════════════════════════════════════
+   SLIDES 8-10 — SERVICIOS
+══════════════════════════════════════════════════ */
+.svc-list{list-style:none;margin-top:2.8vh}
+.svc-list li{padding:1.5vh 0;border-bottom:1px solid var(--dim);
+  font-size:clamp(12px,1.1vw,20px);font-weight:400;letter-spacing:.04em;
+  text-transform:uppercase;display:flex;align-items:center;gap:1.4vw;transition:border-color .4s}
+.svc-list li::before{content:'';flex-shrink:0;width:16px;height:1px;background:var(--muted)}
+.svc-typo{font-size:clamp(68px,10.5vw,188px);font-weight:900;text-transform:uppercase;
+  line-height:.82;color:var(--dim);letter-spacing:-.03em;
+  position:absolute;right:var(--pad);bottom:var(--pad);z-index:6;user-select:none;
+  transition:color .4s}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 11 — PROCESO
+══════════════════════════════════════════════════ */
+.process{display:grid;grid-template-columns:repeat(4,1fr);margin-top:3.5vh;width:100%}
+.step{padding:0 2.8vw 0 0;border-right:1px solid rgba(255,255,255,.12)}
+.step:last-child{border-right:none;padding:0 0 0 2.8vw}
+.step:nth-child(2),.step:nth-child(3){padding:0 2.8vw}
+.sn{font-size:clamp(40px,5.2vw,96px);font-weight:800;line-height:1;
+  color:rgba(255,255,255,.12);letter-spacing:-.02em;margin-bottom:1.8vh}
+.sname{font-size:clamp(13px,1.2vw,21px);font-weight:700;text-transform:uppercase;
+  letter-spacing:.04em;margin-bottom:1.2vh}
+.sdesc{font-size:clamp(11px,.8vw,14px);font-weight:300;line-height:1.62;
+  color:rgba(255,255,255,.5)}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 12 — CLIENTE IDEAL
+══════════════════════════════════════════════════ */
+.tags{display:flex;flex-wrap:wrap;gap:1vh 1.4vw;margin-top:3vh}
+.tag{padding:.9vh 1.6vw;border:1px solid var(--dim);font-size:clamp(10px,.78vw,13px);
+  font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  transition:border-color .3s,color .3s;cursor:default}
+.tag:hover{border-color:var(--fg);color:var(--fg)}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 13 — PRESENCIA DIGITAL
+══════════════════════════════════════════════════ */
+.social-row{display:grid;grid-template-columns:repeat(5,1fr);margin-top:3.5vh;width:100%}
+.sb{padding:0 2.5vw 0 0;border-right:1px solid var(--dim);transition:border-color .4s}
+.sb:last-child{border-right:none;padding:0 0 0 2.5vw}
+.sb:not(:first-child){padding-left:2.5vw}
+.splat{font-size:clamp(8px,.58vw,10px);font-weight:400;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:1.2vh}
+.shandle{font-size:clamp(13px,1.25vw,21px);font-weight:700;text-transform:uppercase;
+  letter-spacing:.03em}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 14 — CONTACTO
+══════════════════════════════════════════════════ */
+.cta{font-size:clamp(54px,9vw,170px);font-weight:900;text-transform:uppercase;
+  letter-spacing:-.02em;line-height:.84;margin-bottom:4.5vh}
+.contact-row{display:flex;gap:4.5vw;flex-wrap:wrap}
+.cblock .clbl{font-size:clamp(8px,.58vw,10px);font-weight:400;letter-spacing:.28em;
+  text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:.7vh}
+.cblock .cval{font-size:clamp(13px,1.2vw,21px);font-weight:500;letter-spacing:.02em}
+.contact-footer{margin-top:auto;display:flex;align-items:center;justify-content:space-between;
+  padding-top:3vh}
+.footer-logo{height:18px;object-fit:contain;opacity:.5;transition:filter .4s}
+body.light .footer-logo{filter:invert(1)}
+.footer-txt{font-size:clamp(8px,.58vw,10px);font-weight:300;letter-spacing:.22em;
+  text-transform:uppercase;color:rgba(255,255,255,.35)}
+
+/* ── LIGHT THEME OVERLAYS ── */
+body.light .ov-l{background:linear-gradient(108deg,rgba(244,244,244,.94) 38%,rgba(244,244,244,.2) 100%)}
+body.light .ov-b{background:linear-gradient(to bottom,rgba(244,244,244,.1) 0%,rgba(244,244,244,.96) 68%)}
+body.light .ov-full{background:rgba(244,244,244,.74)}
+body.light .pp-fade{background:linear-gradient(to right,var(--bg) 22%,transparent 82%)}
+body.light .cname{color:#000}
+body.light .ctype{color:rgba(0,0,0,.45)}
+body.light .step .sn{color:rgba(0,0,0,.1)}
+body.light .step .sdesc{color:rgba(0,0,0,.45)}
+body.light .step{border-right-color:rgba(0,0,0,.12)}
+body.light .cc{border-bottom-color:rgba(0,0,0,.12)}
+body.light .cc:not(:nth-child(3n)){border-right-color:rgba(0,0,0,.12)}
+body.light .cblock .clbl{color:rgba(0,0,0,.45)}
+body.light .footer-txt{color:rgba(0,0,0,.35)}
+body.light .logo-grid{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.06)}
+body.light .lg{background:rgba(255,255,255,.88)}
+body.light .lg img{filter:brightness(0);opacity:.45}
+body.light .lg:hover img{opacity:.85}
+body.light .lg-txt{color:rgba(0,0,0,.5)}
+body.light .lg:hover .lg-txt{color:rgba(0,0,0,.9)}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 12 — CONTENT MULTIPLIER™
+══════════════════════════════════════════════════ */
+.cm-blocks{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  margin-top:2.8vh;border-top:1px solid var(--dim);
+}
+.cm-block{padding:2vh 2.8vw 2vh 0;border-right:1px solid var(--dim);transition:border-color .4s}
+.cm-block:first-child{padding-left:0}
+.cm-block:last-child{border-right:none;padding-right:0;padding-left:2.8vw}
+.cm-block:nth-child(2){padding:2vh 2.8vw}
+.cm-num{font-size:clamp(8px,.56vw,9px);font-weight:400;letter-spacing:.3em;
+  color:var(--muted);margin-bottom:.9vh;text-transform:uppercase}
+.cm-title{font-size:clamp(13px,1.1vw,19px);font-weight:700;text-transform:uppercase;
+  letter-spacing:.04em;line-height:1.1;margin-bottom:1.2vh}
+.cm-text{font-size:clamp(10px,.72vw,12px);font-weight:300;line-height:1.65;color:var(--muted)}
+.cm-footer{
+  display:flex;align-items:center;gap:3vw;
+  margin-top:2.5vh;padding-top:2.5vh;border-top:1px solid var(--dim);
+}
+.cm-x10{
+  font-size:clamp(42px,5.2vw,88px);font-weight:900;line-height:1;
+  letter-spacing:-.02em;flex-shrink:0;white-space:nowrap;
+}
+.cm-x10 span{font-size:.65em;color:var(--muted)}
+.cm-x10 small{display:block;font-size:clamp(8px,.58vw,10px);font-weight:300;
+  letter-spacing:.26em;color:var(--muted);margin-top:.4vh;text-transform:uppercase}
+.cm-deliverables{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;flex:1;
+}
+.cm-del{
+  padding-left:1.4vw;border-left:1px solid var(--dim);
+  display:flex;flex-direction:column;gap:.5vh;transition:border-color .4s
+}
+.cm-del-name{font-size:clamp(11px,.86vw,14px);font-weight:700;
+  text-transform:uppercase;letter-spacing:.04em}
+.cm-del-sub{font-size:clamp(8px,.55vw,9px);font-weight:300;
+  letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 13 — OPTIMIZED PRODUCTION™
+══════════════════════════════════════════════════ */
+.op-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0 5vw;margin-top:2.2vh;align-items:start;
+}
+.op-close{
+  font-size:clamp(16px,1.55vw,26px);font-weight:700;
+  text-transform:uppercase;letter-spacing:.02em;line-height:1.12;
+  margin-top:3vh;padding-top:2.5vh;border-top:1px solid var(--dim);
+  transition:border-color .4s
+}
+.op-list{list-style:none}
+.op-list li{
+  padding:1.3vh 0;border-bottom:1px solid var(--dim);
+  font-size:clamp(11px,.92vw,16px);font-weight:300;letter-spacing:.02em;
+  display:flex;align-items:center;gap:1.2vw;
+  transition:border-color .4s
+}
+.op-list li:first-child{border-top:1px solid var(--dim)}
+.op-list li::before{content:'';flex-shrink:0;width:14px;height:1px;background:var(--muted)}
+
+/* ── SOCIAL LINKS ── */
+a.sb-link{
+  text-decoration:none;color:inherit;display:block;cursor:pointer;
+  transition:border-color .3s;
+}
+a.sb-link .shandle{transition:color .3s}
+a.sb-link:hover .shandle{color:var(--fg)}
+a.sb-link:hover{border-right-color:var(--fg)}
+
+/* ── WHATSAPP / CONTACT LINKS ── */
+.wa-link{
+  color:inherit;text-decoration:none;
+  display:inline-flex;align-items:center;gap:.5vw;
+  transition:color .3s;
+}
+.wa-link::before{
+  content:'';display:inline-block;
+  width:6px;height:6px;border-radius:50%;
+  background:#25D366;flex-shrink:0;
+}
+.wa-link:hover{color:#25D366}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  :root{--pad:8vw}
+  .sc--half{max-width:100%}
+  .pp{display:none}.pp-fade{display:none}
+  .pillars,.process,.social-row{grid-template-columns:1fr;gap:2.5vh}
+  .pillar,.step,.sb{border-right:none;border-bottom:1px solid var(--dim);padding:2.5vh 0}
+  .pillar:last-child,.step:last-child,.sb:last-child{border-bottom:none}
+  .logo-grid{grid-template-columns:1fr 1fr}
+  .pg-grid{grid-template-columns:1fr 1fr}
+  .svc-typo{display:none}
+}
+@media print{
+  .ui-top,.dots,.counter,.cursor,.grain,.vlb{display:none!important}
+  .slide{position:relative;opacity:1!important;transform:none!important;
+    height:100vh;page-break-after:always;pointer-events:all}
+  html,body{overflow:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="grain"></div>
+
+<!-- VIDEO LIGHTBOX -->
+<div class="vlb" id="vlb">
+  <div class="vlb-inner" id="vlb-inner"></div>
+</div>
+
+<!-- UI -->
+<div class="ui-top">
+  <img class="logo-bar" data-asset="logo" alt="WilloFilms Studios">
+  <div class="ui-right">
+    <button class="ui-btn" id="themeBtn">◑ Tema</button>
+    <button class="ui-btn" id="fsBtn">⤢ Fullscreen</button>
+  </div>
+</div>
+<div class="counter" id="counter">01 · 16</div>
+<div class="dots" id="dots"></div>
+
+<!-- ═══════════════════════ DECK ═══════════════════════ -->
+<div class="deck" id="deck">
+
+
+  <!-- ██ 01 · PORTADA ██ -->
+  <div class="slide active" data-i="0">
+    <div class="pb" data-asset="cover"></div>
+    <div class="ov-l"></div>
+    <div class="sc">
+      <img class="cover-logo" data-asset="logo" alt="WilloFilms Studios">
+      <div class="cover-tagline">
+        Donde la imagen<br>tiene estrategia.
+      </div>
+      <div class="rule"></div>
+      <div class="cover-svcs">
+        Audiovisual Cinematográfico &nbsp;·&nbsp; Realidad Virtual &nbsp;·&nbsp; Inteligencia Artificial
+      </div>
+      <div class="cover-origin" style="margin-top:6vh;">
+        Barquisimeto &nbsp;·&nbsp; LATAM &nbsp;·&nbsp; USA &nbsp;·&nbsp; Est. 2017
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ██ 02 · MANIFIESTO ██ -->
+  <div class="slide" data-i="1">
+    <div class="sc">
+      <div class="lbl">Manifiesto</div>
+      <div class="manifesto">
+        No hacemos<br>
+        <span class="d">videos.</span><br>
+        Hacemos que<br>
+        las marcas<br>
+        sean <span class="d">imposibles<br>de ignorar.</span>
+      </div>
+      <div class="manifesto-sub">
+        Cada frame tiene una razón estratégica.<br>
+        Cada decisión visual, un objetivo.
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ██ 03 · SHOWREEL ██ -->
+  <div class="slide" data-i="2" id="slide-reel">
+    <!-- Vimeo Player: DemoReels WilloFilms 2026 -->
+    <div class="vimeo-bg">
+      <iframe
+        id="reel-iframe"
+        src="https://player.vimeo.com/video/1159763811?title=0&byline=0&portrait=0&dnt=1&muted=1"
+        frameborder="0"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <div class="reel-ov"></div>
+    <div class="reel-year-bg">2026</div>
+    <div class="reel-top">
+      <div class="lbl" style="color:rgba(255,255,255,.38);margin-bottom:0">Showreel</div>
+    </div>
+    <div class="reel-bottom">
+      <div class="reel-title-text">DemoReel · WilloFilms Studios</div>
+      <div class="reel-meta-text">
+        Dirección &nbsp;·&nbsp; Fotografía &nbsp;·&nbsp; Edición &nbsp;·&nbsp; Venezuela · LATAM
+      </div>
+      <div class="reel-cta">
+        <span style="display:inline-block;width:28px;height:1px;background:currentColor;opacity:.4"></span>
+        Presiona F para pantalla completa
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ██ 04 · QUIÉNES SOMOS ██ -->
+  <div class="slide" data-i="3">
+    <div class="pp" data-asset="about"></div>
+    <div class="pp-fade"></div>
+    <div class="sc sc--half">
+      <div class="lbl">Quiénes somos</div>
+      <div class="h1">Un studio con<br>visión de agencia<br>internacional.</div>
+      <div class="rule"></div>
+      <p class="body" style="max-width:44ch;">
+        Wilson Vargas, fundador y CEO, comenzó en 2017 especializándose en fotografía aérea con drones. Con los años fue expandiendo su expertise hacia la producción cinematográfica de alto nivel: comerciales de televisión, documentales, contenido de marca y producción en vivo para artistas y marcas internacionales.
+      </p>
+      <p class="body" style="max-width:44ch;margin-top:1.8vh;">
+        A partir de 2025, el estudio incorporó Realidad Virtual 360° e Inteligencia Artificial como nuevas herramientas estratégicas al servicio de marcas que quieren comunicar distinto. Operamos en Venezuela, Latinoamérica y Estados Unidos.
+      </p>
+      <div class="stat-row">
+        <div class="sblock"><div class="snum">2017</div><div class="slbl">Inicio · Drones & Fotografía aérea</div></div>
+        <div class="sblock"><div class="snum">2025</div><div class="slbl">Expansión a VR & IA</div></div>
+        <div class="sblock"><div class="snum" style="font-size:clamp(18px,2vw,36px)">VE · LATAM · USA</div><div class="slbl">Alcance geográfico</div></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ██ 05 · CLIENTES ██ -->
+  <div class="slide" data-i="4">
+    <div class="pb" data-asset="clients" style="filter:grayscale(100%) brightness(.52) contrast(1.18)"></div>
+    <div class="ov-b"></div>
+    <div class="sc" style="justify-content:flex-end;padding-bottom:calc(var(--pad) + 4vh)">
+      <div class="lbl" style="color:rgba(255,255,255,.4)">Clientes & Marcas</div>
+      <div class="h1" style="margin-bottom:2.8vh;max-width:26ch;">Marcas que han confiado en nosotros.</div>
+      <div class="logo-grid">
+        <div class="lg"><img src="logos/adidas.png" alt="Adidas"></div>
+        <div class="lg"><img src="logos/copa-airlines.png" alt="Copa Airlines"></div>
+        <div class="lg"><img src="logos/maltin-polar.png" alt="Maltin Polar"></div>
+        <div class="lg"><img src="logos/chayanne.svg" alt="Chayanne"></div>
+        <div class="lg"><img src="logos/jbalvin-new.png" alt="J Balvin"></div>
+        <div class="lg"><img src="logos/pepsi.png" alt="Pepsi"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ██ 06 · PORTAFOLIO ██ -->
+  <div class="slide slide-portfolio" data-i="5">
+    <div class="pg-header">
+      <div class="lbl">Portafolio destacado</div>
+      <div class="h2">Trabajo que habla.</div>
+    </div>
+    <div class="pg-grid">
+
+      <!-- Pepsi 2026 -->
+      <div class="pcard" onclick="openVideo('1178532291','')">
+        <div class="pcard-thumb" style="background-image:url('https://i.vimeocdn.com/video/2140144219-2065afe588e497e97e862a81197ccb14d4835a90dd2c4538d8d1e1e105ea48f0-d_1280x720?&r=pad&region=us')"></div>
+        <div class="pcard-ov">
+          <div class="pcard-play">
+            <svg viewBox="0 0 10 12"><polygon points="0,0 10,6 0,12"/></svg>
+          </div>
+        </div>
+        <div class="pcard-info">
+          <div class="pcard-name">Pepsi · Comercial 2026</div>
+          <div class="pcard-cat">Commercial &nbsp;·&nbsp; Brand</div>
+        </div>
+      </div>
+
+      <!-- J Balvin Interlude -->
+      <div class="pcard" onclick="openVideo('1135770760','')">
+        <div class="pcard-thumb" style="background-image:url('https://i.vimeocdn.com/video/2081209950-e857396254dc7a05cae7d90d5e85ca105fcd86c004c55a89bbeabe04cd2d5e89-d_1280x720?&r=pad&region=us')"></div>
+        <div class="pcard-ov">
+          <div class="pcard-play">
+            <svg viewBox="0 0 10 12"><polygon points="0,0 10,6 0,12"/></svg>
+          </div>
+        </div>
+        <div class="pcard-info">
+          <div class="pcard-name">J Balvin · Interlude</div>
+          <div class="pcard-cat">Entertainment &nbsp;·&nbsp; Live</div>
+        </div>
+      </div>
+
+      <!-- Vinotinto · Mano Tengo Fe -->
+      <div class="pcard" onclick="openVideo('877348826','')">
+        <div class="pcard-thumb" style="background-image:url('https://i.vimeocdn.com/video/1742830800-7621ebe78b1218f64cdb0060882307fc4a0f6ecbe916efb1706da0512cba3b4f-d_1280x720?&r=pad&region=us')"></div>
+        <div class="pcard-ov">
+          <div class="pcard-play">
+            <svg viewBox="0 0 10 12"><polygon points="0,0 10,6 0,12"/></svg>
+          </div>
+        </div>
+        <div class="pcard-info">
+          <div class="pcard-name">La Vinotinto · Comercial</div>
+          <div class="pcard-cat">Sports &nbsp;·&nbsp; Editorial</div>
+        </div>
+      </div>
+
+      <!-- Grupo Botalón · Documental -->
+      <div class="pcard" onclick="openVideo('925663152','')">
+        <div class="pcard-thumb" style="background-image:url('https://i.vimeocdn.com/video/1819433182-14d2061fc4e037ee3727f8cf20bb6f392e5e5a752abf2d89646747bc285c97ed-d_1280x720?&r=pad&region=us')"></div>
+        <div class="pcard-ov">
+          <div class="pcard-play">
+            <svg viewBox="0 0 10 12"><polygon points="0,0 10,6 0,12"/></svg>
+          </div>
+        </div>
+        <div class="pcard-info">
+          <div class="pcard-name">Grupo Botalón</div>
+          <div class="pcard-cat">Documentary &nbsp;·&nbsp; Corporate</div>
+        </div>
+      </div>
+
+      <!-- Sietemares Travel -->
+      <div class="pcard" onclick="openVideo('933726863','')">
+        <div class="pcard-thumb" style="background-image:url('https://i.vimeocdn.com/video/1834010819-844826a3200fd4ee85a6fe1bdae5b6816257e65dd001750662b4b8613ffd26f4-d_1280x720?&r=pad&region=us')"></div>
+        <div class="pcard-ov">
+          <div class="pcard-play">
+            <svg viewBox="0 0 10 12"><polygon points="0,0 10,6 0,12"/></svg>
+          </div>
+        </div>
+        <div class="pcard-info">
+          <div class="pcard-name">Sietemares · EcoPosada</div>
+          <div class="pcard-cat">Travel &nbsp;·&nbsp; Lifestyle</div>
+        </div>
+      </div>
+
+      <!-- Golazo Maltin Polar -->
+      <div class="pcard" onclick="openVideo('962515647','')">
+        <div class="pcard-thumb" style="background-image:url('https://i.vimeocdn.com/video/1875186128-aceb16ecaaeff9db5672178c358846d54d46956da4ca4658eba73bff8e0065df-d_1280x720?&r=pad&region=us')"></div>
+        <div class="pcard-ov">
+          <div class="pcard-play">
+            <svg viewBox="0 0 10 12"><polygon points="0,0 10,6 0,12"/></svg>
+          </div>
+        </div>
+        <div class="pcard-info">
+          <div class="pcard-name">Golazo · Maltin Polar</div>
+          <div class="pcard-cat">Commercial &nbsp;·&nbsp; Sports</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ██ 07 · TRES PILARES ██ -->
+  <div class="slide" data-i="6">
+    <div class="sc">
+      <div class="lbl">Lo que hacemos</div>
+      <div class="h1">Tres ecosistemas.<br>Una visión estratégica.</div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="p-thumb" data-asset="p1"></div>
+          <div class="p-num">01</div>
+          <div class="p-title">Producción<br>Audiovisual</div>
+          <div class="p-text">Comerciales, documentales y contenido cinematográfico que posiciona, conecta y convierte.</div>
+        </div>
+        <div class="pillar">
+          <div class="p-thumb" data-asset="p2"></div>
+          <div class="p-num">02</div>
+          <div class="p-title">Realidad Virtual<br>& 360°</div>
+          <div class="p-text">Experiencias inmersivas y digitalización de espacios que llevan las marcas a otra dimensión.</div>
+        </div>
+        <div class="pillar">
+          <div class="p-thumb" data-asset="p3"></div>
+          <div class="p-num">03</div>
+          <div class="p-title">Estrategia<br>con IA</div>
+          <div class="p-text">Auditorías con Inteligencia Artificial para detectar oportunidades y optimizar comunicación.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ██ 08 · AUDIOVISUAL ██ -->
+  <div class="slide" data-i="7">
+    <div class="pp" data-asset="av"></div>
+    <div class="pp-fade"></div>
+    <div class="svc-typo" aria-hidden="true">CINEMA</div>
+    <div class="sc sc--half">
+      <div class="lbl">Servicio 01</div>
+      <div class="h1">Producción<br>Audiovisual<br>Cinematográfica</div>
+      <div class="rule"></div>
+      <ul class="svc-list">
+        <li>Comerciales para TV y plataformas digitales</li>
+        <li>Documentales y contenido de marca</li>
+        <li>Podcasts y streaming multicámara</li>
+        <li>Estrategia visual y storytelling</li>
+        <li>Filmación aérea con drones profesionales</li>
+        <li>Postproducción y color grading</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ██ 09 · VR ██ -->
+  <div class="slide" data-i="8">
+    <div class="pp" data-asset="vr" style="filter:grayscale(100%) brightness(.46) contrast(1.1)"></div>
+    <div class="pp-fade"></div>
+    <div class="svc-typo" aria-hidden="true">360<br>VR</div>
+    <div class="sc sc--half">
+      <div class="lbl">Servicio 02</div>
+      <div class="h1">Realidad Virtual<br>& Experiencias<br>Inmersivas</div>
+      <div class="rule"></div>
+      <ul class="svc-list">
+        <li>Experiencias en Realidad Virtual 360°</li>
+        <li>Tours virtuales y digitalización de espacios</li>
+        <li>Contenido inmersivo para eventos y activaciones</li>
+        <li>VR para inmuebles y proyectos arquitectónicos</li>
+        <li>Simulaciones interactivas para marcas</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ██ 10 · IA ██ -->
+  <div class="slide" data-i="9">
+    <div class="pp" data-asset="ai"></div>
+    <div class="pp-fade"></div>
+    <div class="svc-typo" aria-hidden="true">A·I<br>DATA</div>
+    <div class="sc sc--half">
+      <div class="lbl">Servicio 03</div>
+      <div class="h1">Estrategia<br>con Inteligencia<br>Artificial</div>
+      <div class="rule"></div>
+      <ul class="svc-list">
+        <li>Auditorías estratégicas con IA</li>
+        <li>Análisis de presencia y ecosistema digital</li>
+        <li>Detección de oportunidades de crecimiento</li>
+        <li>Optimización de comunicación y branding</li>
+        <li>Estrategia de posicionamiento y conversión</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ██ 11 · PROCESO ██ -->
+  <div class="slide" data-i="10">
+    <div class="pb" data-asset="process" style="filter:grayscale(100%) brightness(.28) contrast(1.15)"></div>
+    <div class="ov-full"></div>
+    <div class="sc">
+      <div class="lbl" style="color:rgba(255,255,255,.38)">Cómo trabajamos</div>
+      <div class="h1">Proceso estratégico<br>de principio a fin.</div>
+      <div class="process">
+        <div class="step">
+          <div class="sn">01</div>
+          <div class="sname">Diagnóstico<br>Estratégico</div>
+          <div class="sdesc">Entendemos tu marca, objetivos y audiencia. Identificamos qué comunicar y cómo hacerlo con impacto real.</div>
+        </div>
+        <div class="step">
+          <div class="sn">02</div>
+          <div class="sname">Dirección<br>Creativa</div>
+          <div class="sdesc">Concepto visual, guión y dirección de arte. Cada pieza nace de una narrativa estratégica clara.</div>
+        </div>
+        <div class="step">
+          <div class="sn">03</div>
+          <div class="sname">Producción<br>& Captura</div>
+          <div class="sdesc">Black Magic, ARRI, drones DJI, multicámara y equipo VR. Ejecutamos con estándares de cine profesional.</div>
+        </div>
+        <div class="step">
+          <div class="sn">04</div>
+          <div class="sname">Post &<br>Entrega</div>
+          <div class="sdesc">Edición, color grading y entrega en los formatos exactos que tu marca necesita para cada plataforma.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ██ 12 · CONTENT MULTIPLIER™ ██ -->
+  <div class="slide" data-i="11">
+    <div class="pb" data-asset="cm_bg" style="filter:grayscale(100%) brightness(.14) contrast(1.2)"></div>
+    <div class="ov-full" style="background:rgba(0,0,0,.58)"></div>
+    <div class="sc">
+      <div class="lbl">Metodología exclusiva</div>
+      <div class="h1">Content<br>Multiplier™</div>
+      <p class="body" style="max-width:60ch;margin-top:1.4vh;">
+        Un solo rodaje. Múltiples activos de contenido. Resultado de largo plazo.<br>
+        Así maximizamos cada inversión en producción audiovisual.
+      </p>
+      <div class="cm-blocks">
+        <div class="cm-block">
+          <div class="cm-num">01</div>
+          <div class="cm-title">Diagnóstico<br>estratégico</div>
+          <div class="cm-text">Entendemos tu marca, audiencia y objetivos antes de tocar una cámara. Diseñamos el sistema de contenido completo: qué se graba, cómo se fragmenta y dónde vive cada pieza.</div>
+        </div>
+        <div class="cm-block">
+          <div class="cm-num">02</div>
+          <div class="cm-title">Producción<br>cinematográfica</div>
+          <div class="cm-text">Filmamos con estándar de cine. Un rodaje eficiente y bien planificado que genera material suficiente para semanas o meses de contenido estratégico en múltiples formatos.</div>
+        </div>
+        <div class="cm-block">
+          <div class="cm-num">03</div>
+          <div class="cm-title">Entrega del<br>ecosistema</div>
+          <div class="cm-text">Recibes el hero film + adaptaciones para redes + cortes para ads + material de archivo reutilizable. No un video: un sistema visual completo listo para desplegar.</div>
+        </div>
+      </div>
+      <div class="cm-footer">
+        <div class="cm-x10">
+          10<span>×</span>
+          <small>más activos con<br>la misma inversión</small>
+        </div>
+        <div class="cm-deliverables">
+          <div class="cm-del">
+            <div class="cm-del-name">Hero Film</div>
+            <div class="cm-del-sub">Pieza principal</div>
+          </div>
+          <div class="cm-del">
+            <div class="cm-del-name">Reels & Stories</div>
+            <div class="cm-del-sub">Redes sociales</div>
+          </div>
+          <div class="cm-del">
+            <div class="cm-del-name">Ad Cuts</div>
+            <div class="cm-del-sub">Campañas pagadas</div>
+          </div>
+          <div class="cm-del">
+            <div class="cm-del-name">Material B-Roll</div>
+            <div class="cm-del-sub">Archivo reutilizable</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ██ 13 · OPTIMIZED PRODUCTION™ ██ -->
+  <div class="slide" data-i="12">
+    <div class="pp" data-asset="op" style="filter:grayscale(100%) brightness(.52) contrast(1.08)"></div>
+    <div class="pp-fade"></div>
+    <div class="sc sc--half">
+      <div class="lbl">Modelo de producción</div>
+      <div class="h1">Optimized<br>Production™</div>
+      <div class="rule"></div>
+      <div class="op-layout">
+        <div>
+          <p class="body" style="max-width:40ch">
+            En Willo Films Studios creemos que las grandes producciones no dependen de estructuras gigantescas, sino de sistemas de producción optimizados.
+          </p>
+          <p class="body" style="max-width:40ch;margin-top:1.4vh">
+            Nuestro modelo Optimized Production™ utiliza equipos reducidos y altamente especializados donde cada integrante aporta múltiples capacidades estratégicas dentro del set.
+          </p>
+          <p class="body" style="max-width:40ch;margin-top:1.4vh">
+            Esto nos permite ejecutar con mayor agilidad, optimizar recursos, reducir fricción operativa y mantener un control creativo mucho más preciso durante cada rodaje.
+          </p>
+          <div class="op-close">
+            Menos complejidad operativa.<br>
+            <span style="color:var(--muted)">Más precisión creativa.</span>
+          </div>
+        </div>
+        <div>
+          <div class="lbl" style="margin-bottom:1.5vh">Ventajas del sistema</div>
+          <ul class="op-list">
+            <li>Producciones más ágiles y adaptables</li>
+            <li>Mayor movilidad para rodajes nacionales e internacionales</li>
+            <li>Optimización inteligente de recursos</li>
+            <li>Menos fricción operativa en set</li>
+            <li>Ejecución cinematográfica con estructuras modernas</li>
+            <li>Mayor control creativo durante producción</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ██ 14 · CLIENTE IDEAL ██ -->
+  <div class="slide" data-i="13">
+    <div class="pp" data-asset="ideal" style="background-position:top center"></div>
+    <div class="pp-fade"></div>
+    <div class="sc sc--half">
+      <div class="lbl">Para quién</div>
+      <div class="h1" style="max-width:22ch;">Para marcas que entienden que el contenido es una inversión estratégica.</div>
+      <div class="rule"></div>
+      <div class="tags">
+        <div class="tag">Departamentos de Marketing</div>
+        <div class="tag">Agencias Publicitarias</div>
+        <div class="tag">Marcas Deportivas</div>
+        <div class="tag">Empresas Corporativas</div>
+        <div class="tag">Sector Industrial</div>
+        <div class="tag">Inmobiliarias</div>
+        <div class="tag">Empresas Tecnológicas</div>
+        <div class="tag">Organizaciones Culturales</div>
+        <div class="tag">Artistas & Músicos</div>
+        <div class="tag">Marcas de Lifestyle</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ██ 15 · PRESENCIA DIGITAL ██ -->
+  <div class="slide" data-i="14">
+    <div class="pp" data-asset="social" style="background-position:top center"></div>
+    <div class="pp-fade"></div>
+    <div class="sc sc--half">
+      <div class="lbl">Presencia digital</div>
+      <div class="h1">Encuéntranos<br>en todas partes.</div>
+      <div class="social-row" style="grid-template-columns:repeat(2,1fr);margin-top:3vh;gap:3vh 0">
+        <a href="https://www.instagram.com/willofilms_/" target="_blank" rel="noopener" class="sb sb-link" style="border-right:1px solid var(--dim);padding:0 2.5vw 0 0">
+          <div class="splat">Instagram</div><div class="shandle">@willofilms_</div>
+        </a>
+        <a href="https://www.tiktok.com/@willofilms_" target="_blank" rel="noopener" class="sb sb-link" style="padding:0 0 0 2.5vw">
+          <div class="splat">TikTok</div><div class="shandle">@willofilms_</div>
+        </a>
+        <a href="https://www.youtube.com/@willofilmsstudios" target="_blank" rel="noopener" class="sb sb-link" style="border-right:1px solid var(--dim);padding:0 2.5vw 0 0;border-bottom:none">
+          <div class="splat">YouTube</div><div class="shandle">@willofilmsstudios</div>
+        </a>
+        <a href="https://www.linkedin.com/company/willofilms-studios/" target="_blank" rel="noopener" class="sb sb-link" style="padding:0 0 0 2.5vw">
+          <div class="splat">LinkedIn</div><div class="shandle">WilloFilms Studios</div>
+        </a>
+      </div>
+      <div class="rule" style="margin-top:3vh"></div>
+      <a href="https://vimeo.com/user131007897" target="_blank" rel="noopener" class="sb-link" style="display:block">
+        <div class="splat" style="margin-bottom:1vh">Vimeo · Portafolio completo</div>
+        <div class="shandle" style="font-size:clamp(12px,1vw,17px)">vimeo.com/user131007897</div>
+      </a>
+      <p class="body" style="margin-top:1.8vh;max-width:38ch;font-size:clamp(10px,.78vw,13px);">
+        Proyectos para Pepsi, Copa Airlines, Adidas, J Balvin, La Vinotinto & más disponibles en portafolio.
+      </p>
+    </div>
+  </div>
+
+
+  <!-- ██ 16 · CONTACTO ██ -->
+  <div class="slide" data-i="15">
+    <div class="pb" data-asset="contact" style="filter:grayscale(100%) brightness(.32) contrast(1.15);background-position:center top"></div>
+    <div class="ov-l" style="background:linear-gradient(108deg,rgba(0,0,0,.95) 48%,rgba(0,0,0,.2) 100%)"></div>
+    <div class="sc">
+      <div class="lbl" style="color:rgba(255,255,255,.35)">Siguiente paso</div>
+      <div class="cta">Empecemos<br>a crear.</div>
+      <div class="contact-row">
+        <div class="cblock"><div class="clbl">Instagram</div><div class="cval">@willofilms_</div></div>
+        <div class="cblock"><div class="clbl">Email</div><div class="cval">willofilmsho@gmail.com</div></div>
+        <div class="cblock"><div class="clbl">LinkedIn</div><div class="cval">WilloFilms Studios</div></div>
+        <div class="cblock">
+          <div class="clbl">WhatsApp</div>
+          <a href="https://wa.me/584125048859" target="_blank" rel="noopener" class="cval wa-link">+58 412 504 8859</a>
+        </div>
+      </div>
+      <div class="contact-footer">
+        <img class="footer-logo" data-asset="logo" alt="WilloFilms Studios">
+        <span class="footer-txt">Barquisimeto &nbsp;·&nbsp; Venezuela &nbsp;·&nbsp; LATAM &nbsp;·&nbsp; USA &nbsp;·&nbsp; 2026</span>
+      </div>
+    </div>
+  </div>
+
+
+</div><!-- /deck -->
+
+<script>
+/* ─── ASSETS ─── */
+const LOGO = 'assets/WilloFilms-logo-white.png';
+const I    = n => 'imagenes/' + n;
+
+const ASSETS = {
+  logo:    LOGO,
+  cover:   I('_DSC9963.jpg'),
+  about:   I('IMG_8068.JPG'),
+  clients: I('captura-clientes.png'),
+  p1:      I('Captura 2026-03-27 095942_13.1.2.png'),
+  p2:      I('DJI_0034.png'),
+  p3:      I('Captura 2026-04-17 113153_1.29.1.png'),
+  av:      I('Captura 2026-03-27 095942_13.1.2.png'),
+  vr:      I('quest-3-12.webp'),
+  ai:      I('Captura 2026-04-17 113153_1.29.1.png'),
+  process: I('_DSC0595.jpg'),
+  ideal:   I('Captura 2026-01-29 150257_1.4.1.png'),
+  social:  I('IMG_1880.JPG'),
+  contact: I('bardinetsimon-132.jpg'),
+  cm_bg:   I('ClaraGonzalez-3360.jpg'),
+  op:      I('ClaraGonzalez-3339.jpg'),
+};
+
+document.querySelectorAll('[data-asset]').forEach(el => {
+  const src = encodeURI(ASSETS[el.dataset.asset]);
+  if (el.tagName === 'IMG') el.src = src;
+  else el.style.backgroundImage = `url('${src}')`;
+});
+
+/* ─── VIMEO PLAYER ─── */
+const REEL_IDX = 2;
+let reelPlayer = null;
+
+function initReel() {
+  const iframe = document.getElementById('reel-iframe');
+  if (!iframe || typeof Vimeo === 'undefined') return;
+  reelPlayer = new Vimeo.Player(iframe);
+  reelPlayer.setVolume(0);
+  reelPlayer.setLoop(true);
+}
+
+if (typeof Vimeo !== 'undefined') {
+  initReel();
+} else {
+  document.querySelector('script[src*="vimeo"]').addEventListener('load', initReel);
+}
+
+/* ─── LIGHTBOX ─── */
+function openVideo(id, hash) {
+  const lb   = document.getElementById('vlb');
+  const inner = document.getElementById('vlb-inner');
+  const src  = hash
+    ? `https://player.vimeo.com/video/${id}?h=${hash}&autoplay=1&title=0&byline=0&portrait=0&dnt=1`
+    : `https://player.vimeo.com/video/${id}?autoplay=1&title=0&byline=0&portrait=0&dnt=1`;
+  inner.innerHTML =
+    `<button class="vlb-close" onclick="closeVideo()">✕ &nbsp;Cerrar</button>
+     <iframe src="${src}" frameborder="0"
+       allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  lb.classList.add('open');
+}
+
+function closeVideo() {
+  const lb = document.getElementById('vlb');
+  lb.classList.remove('open');
+  setTimeout(() => { document.getElementById('vlb-inner').innerHTML = ''; }, 380);
+}
+
+document.getElementById('vlb').addEventListener('click', e => {
+  if (e.target === document.getElementById('vlb')) closeVideo();
+});
+
+/* ─── NAVIGATION ─── */
+const slides = [...document.querySelectorAll('.slide')];
+const total  = slides.length;
+let cur = 0, busy = false;
+
+const dotsEl = document.getElementById('dots');
+slides.forEach((_,i) => {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i===0?' on':'');
+  d.addEventListener('click', e => { e.stopPropagation(); go(i); });
+  dotsEl.appendChild(d);
+});
+
+function ui() {
+  document.getElementById('counter').textContent =
+    String(cur+1).padStart(2,'0') + ' · ' + String(total).padStart(2,'0');
+  document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('on', i===cur));
+}
+
+function go(next, fwd) {
+  if (busy || next===cur || next<0 || next>=total) return;
+  busy = true;
+  const dir = fwd !== undefined ? fwd : next > cur;
+
+  /* pause reel when leaving slide 3 */
+  if (cur === REEL_IDX && reelPlayer) reelPlayer.pause().catch(()=>{});
+
+  slides[cur].classList.remove('active');
+  slides[cur].classList.add(dir ? 'exit-u' : 'exit-d');
+  setTimeout(() => {
+    slides[cur].classList.remove('exit-u','exit-d');
+    cur = next;
+    slides[cur].classList.add('active');
+
+    /* auto-play reel when entering slide 3 */
+    if (next === REEL_IDX && reelPlayer) reelPlayer.play().catch(()=>{});
+
+    ui();
+    setTimeout(() => busy = false, 580);
+  }, 280);
+}
+
+const nxt = () => go(cur+1, true);
+const prv = () => go(cur-1, false);
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('vlb').classList.contains('open')) {
+    if (e.key === 'Escape') closeVideo();
+    return;
+  }
+  if ([' ','ArrowRight','ArrowDown'].includes(e.key))  { e.preventDefault(); nxt(); }
+  if (['ArrowLeft','ArrowUp'].includes(e.key))          { e.preventDefault(); prv(); }
+  if (e.key.toLowerCase() === 'f')                      toggleFS();
+});
+
+document.getElementById('deck').addEventListener('click', e => {
+  if (e.target.closest('.dot,.ui-btn,.pcard,.vlb')) return;
+  e.clientX > window.innerWidth/2 ? nxt() : prv();
+});
+
+let lw = 0;
+document.addEventListener('wheel', e => {
+  if (document.getElementById('vlb').classList.contains('open')) return;
+  const n = Date.now(); if (n-lw<850) return; lw=n;
+  e.deltaY > 0 ? nxt() : prv();
+},{passive:true});
+
+let tx = 0;
+document.addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive:true});
+document.addEventListener('touchend',   e => {
+  if (document.getElementById('vlb').classList.contains('open')) return;
+  const dx = tx - e.changedTouches[0].clientX;
+  if (Math.abs(dx)>50) dx>0 ? nxt() : prv();
+});
+
+/* ─── FULLSCREEN ─── */
+function toggleFS() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(()=>{});
+    document.getElementById('fsBtn').textContent = '⤡ Salir';
+  } else {
+    document.exitFullscreen();
+    document.getElementById('fsBtn').textContent = '⤢ Fullscreen';
+  }
+}
+document.getElementById('fsBtn').addEventListener('click', e => { e.stopPropagation(); toggleFS(); });
+
+/* ─── THEME ─── */
+document.getElementById('themeBtn').addEventListener('click', e => {
+  e.stopPropagation();
+  document.body.classList.toggle('light');
+});
+
+/* ─── CURSOR ─── */
+const curEl = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  curEl.style.left = e.clientX+'px';
+  curEl.style.top  = e.clientY+'px';
+});
+document.querySelectorAll('.ui-btn,.dot').forEach(el => {
+  el.addEventListener('mouseenter', () => curEl.classList.add('exp'));
+  el.addEventListener('mouseleave', () => curEl.classList.remove('exp'));
+});
+</script>
+</body>
+</html>
